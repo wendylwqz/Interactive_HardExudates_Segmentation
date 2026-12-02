@@ -1,9 +1,11 @@
 # Interactive HardExudates Segmentation
 
+**Fundus Review** is a native MacBook app for interactive hard-exudate annotation. Import a retinal image, run whole-frame VGG U-Net, refine with RITM, and save the approved mask at the original dimensions. The app manages inference and the image library on the same Mac. [Open the macOS project](macos/FundusReview.xcodeproj) · [Setup and use](docs/MAC_APP.md) · [Architecture](docs/ARCHITECTURE.md) · [Progress](docs/PROGRESS.md)
+
 This repository includes the necessary code and configuration files to replicate our work on HardExudates segmentation.
 ![Figure](1-s2.0-S095741742303244X-gr11_lrg.jpg)
 ## System requirements
-The source code is intended to run on a Linux workstation equipped with a GPU card.
+The original Tk demo targeted a Linux workstation with a GPU. The headless server has a separate macOS environment in [requirements-mac.txt](requirements-mac.txt).
 
 ## Acknowledgements
 This repository utilizes code from [RITM](https://github.com/SamsungLabs/ritm_interactive_segmentation)

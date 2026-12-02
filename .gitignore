@@ -1,16 +1,12 @@
 checkpoints/*
 hpc_logs/*
+.venv-mac/
+__pycache__/
+weights/
+automatic_weights/
+*.sqlite3
+*.sqlite3-*
+xcuserdata/
+DerivedData/
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+/macos/build/

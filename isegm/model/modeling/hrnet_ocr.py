@@ -1,4 +1,3 @@
-import os
 import numpy as np
 import torch
 import torch.nn as nn
@@ -205,7 +204,7 @@ class HighResolutionNet(nn.Module):
             num_branches=self.stage4_num_branches,
             num_blocks=4 * [num_blocks], num_channels=num_channels)
 
-        last_inp_channels = np.int(np.sum(pre_stage_channels))
+        last_inp_channels = int(np.sum(pre_stage_channels))
         if self.ocr_width > 0:
             ocr_mid_channels = 2 * self.ocr_width
             ocr_key_channels = self.ocr_width
@@ -395,22 +394,3 @@ class HighResolutionNet(nn.Module):
                            mode='bilinear', align_corners=self.align_corners)
 
         return torch.cat([x[0], x1, x2, x3], 1)
-
-    def load_pretrained_weights(self, pretrained_path=''):
-        model_dict = self.state_dict()
-
-        if not os.path.exists(pretrained_path):
-            print(f'\nFile "{pretrained_path}" does not exist.')
-            print('You need to specify the correct path to the pre-trained weights.\n'
-                  'You can download the weights for HRNet from the repository:\n'
-                  'https://github.com/HRNet/HRNet-Image-Classification')
-            exit(1)
-        pretrained_dict = torch.load(pretrained_path, map_location={'cuda:0': 'cpu'})
-        pretrained_dict = {k.replace('last_layer', 'aux_head').replace('model.', ''): v for k, v in
-                           pretrained_dict.items()}
-
-        pretrained_dict = {k: v for k, v in pretrained_dict.items()
-                           if k in model_dict.keys()}
-
-        model_dict.update(pretrained_dict)
-        self.load_state_dict(model_dict)

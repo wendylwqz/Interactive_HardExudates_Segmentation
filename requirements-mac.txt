@@ -1,0 +1,10 @@
+# Mac service and desktop parity runner, tested with Python 3.10 on Apple silicon.
+torch==2.7.0
+torchvision==0.22.0
+numpy==1.26.4
+Pillow==11.3.0
+opencv-python-headless==4.10.0.84
+Cython==3.0.12
+fastapi==0.115.12
+uvicorn==0.34.2
+httpx==0.28.1

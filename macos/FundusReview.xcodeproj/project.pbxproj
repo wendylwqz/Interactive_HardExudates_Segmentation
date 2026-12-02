@@ -1,0 +1,256 @@
+// !$*UTF8*$!
+{
+	"archiveVersion" = "1";
+	"classes" = {
+	};
+	"objectVersion" = "77";
+	"objects" = {
+		"000000000000000000000001" = {
+			"isa" = "PBXProject";
+			"attributes" = {
+				"LastUpgradeCheck" = "1600";
+				"TargetAttributes" = {
+					"00000000000000000000000A" = {
+						"CreatedOnToolsVersion" = "16.0";
+					};
+					"000000000000000000000014" = {
+						"CreatedOnToolsVersion" = "16.0";
+						"TestTargetID" = "00000000000000000000000A";
+					};
+				};
+			};
+			"buildConfigurationList" = "000000000000000000000020";
+			"compatibilityVersion" = "Xcode 16.0";
+			"developmentRegion" = "en";
+			"knownRegions" = ("en", "Base");
+			"mainGroup" = "000000000000000000000002";
+			"productRefGroup" = "000000000000000000000003";
+			"projectDirPath" = "";
+			"projectRoot" = "";
+			"targets" = ("00000000000000000000000A", "000000000000000000000014");
+		};
+		"000000000000000000000002" = {
+			"isa" = "PBXGroup";
+			"children" = ("000000000000000000000004", "000000000000000000000005", "000000000000000000000006", "000000000000000000000003");
+			"sourceTree" = "<group>";
+		};
+		"000000000000000000000003" = {
+			"isa" = "PBXGroup";
+			"children" = ("00000000000000000000000B", "000000000000000000000015");
+			"name" = "Products";
+			"sourceTree" = "<group>";
+		};
+		"000000000000000000000004" = {
+			"isa" = "PBXFileSystemSynchronizedRootGroup";
+			"path" = "App";
+			"sourceTree" = "<group>";
+		};
+		"000000000000000000000005" = {
+			"isa" = "PBXFileSystemSynchronizedRootGroup";
+			"path" = "Tests";
+			"sourceTree" = "<group>";
+		};
+		"000000000000000000000006" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.plist.xml";
+			"path" = "Info.plist";
+			"sourceTree" = "<group>";
+		};
+		"00000000000000000000000A" = {
+			"isa" = "PBXNativeTarget";
+			"name" = "FundusReview";
+			"productName" = "FundusReview";
+			"productType" = "com.apple.product-type.application";
+			"productReference" = "00000000000000000000000B";
+			"buildConfigurationList" = "00000000000000000000002A";
+			"buildPhases" = ("00000000000000000000000C", "00000000000000000000000D", "00000000000000000000000E");
+			"dependencies" = ();
+			"fileSystemSynchronizedGroups" = ("000000000000000000000004");
+			"buildRules" = ();
+		};
+		"00000000000000000000000B" = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "wrapper.application";
+			"includeInIndex" = "0";
+			"path" = "Fundus Review.app";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		"00000000000000000000000C" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"files" = ();
+			"buildActionMask" = "2147483647";
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"00000000000000000000000D" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"files" = ();
+			"buildActionMask" = "2147483647";
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"00000000000000000000000E" = {
+			"isa" = "PBXResourcesBuildPhase";
+			"files" = ();
+			"buildActionMask" = "2147483647";
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"000000000000000000000014" = {
+			"isa" = "PBXNativeTarget";
+			"name" = "FundusReviewTests";
+			"productName" = "FundusReviewTests";
+			"productType" = "com.apple.product-type.bundle.unit-test";
+			"productReference" = "000000000000000000000015";
+			"buildConfigurationList" = "000000000000000000000034";
+			"buildPhases" = ("000000000000000000000016", "000000000000000000000017", "000000000000000000000018");
+			"dependencies" = ("00000000000000000000003C");
+			"fileSystemSynchronizedGroups" = ("000000000000000000000005");
+			"buildRules" = ();
+		};
+		"000000000000000000000015" = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "wrapper.cfbundle";
+			"includeInIndex" = "0";
+			"path" = "FundusReviewTests.xctest";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		"000000000000000000000016" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"files" = ();
+			"buildActionMask" = "2147483647";
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"000000000000000000000017" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"files" = ();
+			"buildActionMask" = "2147483647";
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"000000000000000000000018" = {
+			"isa" = "PBXResourcesBuildPhase";
+			"files" = ();
+			"buildActionMask" = "2147483647";
+			"runOnlyForDeploymentPostprocessing" = "0";
+		};
+		"00000000000000000000003C" = {
+			"isa" = "PBXTargetDependency";
+			"target" = "00000000000000000000000A";
+			"targetProxy" = "00000000000000000000003D";
+		};
+		"00000000000000000000003D" = {
+			"isa" = "PBXContainerItemProxy";
+			"containerPortal" = "000000000000000000000001";
+			"proxyType" = "1";
+			"remoteGlobalIDString" = "00000000000000000000000A";
+			"remoteInfo" = "FundusReview";
+		};
+		"00000000000000000000001E" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"buildSettings" = {
+				"SDKROOT" = "macosx";
+				"MACOSX_DEPLOYMENT_TARGET" = "14.0";
+				"SWIFT_VERSION" = "5.0";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"CLANG_ENABLE_OBJC_ARC" = "YES";
+				"SUPPORTED_PLATFORMS" = "macosx";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"ONLY_ACTIVE_ARCH" = "YES";
+				"ENABLE_TESTABILITY" = "YES";
+			};
+		};
+		"00000000000000000000001F" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+			"buildSettings" = {
+				"SDKROOT" = "macosx";
+				"MACOSX_DEPLOYMENT_TARGET" = "14.0";
+				"SWIFT_VERSION" = "5.0";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"CLANG_ENABLE_OBJC_ARC" = "YES";
+				"SUPPORTED_PLATFORMS" = "macosx";
+			};
+		};
+		"000000000000000000000020" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = ("00000000000000000000001E", "00000000000000000000001F");
+			"defaultConfigurationName" = "Release";
+			"defaultConfigurationIsVisible" = "0";
+		};
+		"000000000000000000000028" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"buildSettings" = {
+				"CODE_SIGN_STYLE" = "Automatic";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"MARKETING_VERSION" = "1.0";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"PRODUCT_NAME" = "Fundus Review";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "org.hardexudates.FundusReview.Mac";
+                "PRODUCT_MODULE_NAME" = "FundusReview";
+				"INFOPLIST_FILE" = "Info.plist";
+				"INFOPLIST_KEY_CFBundleDisplayName" = "Fundus Review";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"ONLY_ACTIVE_ARCH" = "YES";
+				"ENABLE_TESTABILITY" = "YES";
+			};
+		};
+		"000000000000000000000029" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+			"buildSettings" = {
+				"CODE_SIGN_STYLE" = "Automatic";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"MARKETING_VERSION" = "1.0";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"PRODUCT_NAME" = "Fundus Review";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "org.hardexudates.FundusReview.Mac";
+                "PRODUCT_MODULE_NAME" = "FundusReview";
+				"INFOPLIST_FILE" = "Info.plist";
+				"INFOPLIST_KEY_CFBundleDisplayName" = "Fundus Review";
+			};
+		};
+		"00000000000000000000002A" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = ("000000000000000000000028", "000000000000000000000029");
+			"defaultConfigurationName" = "Release";
+			"defaultConfigurationIsVisible" = "0";
+		};
+		"000000000000000000000032" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"buildSettings" = {
+				"CODE_SIGN_STYLE" = "Automatic";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"MARKETING_VERSION" = "1.0";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "org.hardexudates.FundusReview.MacUITests";
+				"TEST_HOST" = "$(BUILT_PRODUCTS_DIR)/Fundus Review.app/Contents/MacOS/Fundus Review";
+                "BUNDLE_LOADER" = "$(TEST_HOST)";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"ONLY_ACTIVE_ARCH" = "YES";
+				"ENABLE_TESTABILITY" = "YES";
+			};
+		};
+		"000000000000000000000033" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+			"buildSettings" = {
+				"CODE_SIGN_STYLE" = "Automatic";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"MARKETING_VERSION" = "1.0";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "org.hardexudates.FundusReview.MacUITests";
+				"TEST_HOST" = "$(BUILT_PRODUCTS_DIR)/Fundus Review.app/Contents/MacOS/Fundus Review";
+                "BUNDLE_LOADER" = "$(TEST_HOST)";
+			};
+		};
+		"000000000000000000000034" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = ("000000000000000000000032", "000000000000000000000033");
+			"defaultConfigurationName" = "Release";
+			"defaultConfigurationIsVisible" = "0";
+		};
+	};
+	"rootObject" = "000000000000000000000001";
+}

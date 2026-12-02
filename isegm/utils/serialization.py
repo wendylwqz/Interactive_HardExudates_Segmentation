@@ -64,19 +64,6 @@ def load_model(config, **kwargs):
     return model_class(**model_args)
 
 
-def get_config_repr(config):
-    config_str = f'Model: {config["class"]}\n'
-    for pname, param in config['params'].items():
-        value = param["value"]
-        if param['type'] == 'class':
-            value = value.split('.')[-1]
-        param_str = f'{pname:<22} = {str(value):<12}'
-        if not param['specified']:
-            param_str += ' (default)'
-        config_str += param_str + '\n'
-    return config_str
-
-
 def get_default_params(some_class):
     params = dict()
     for mclass in some_class.mro():

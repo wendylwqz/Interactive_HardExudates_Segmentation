@@ -1,0 +1,12 @@
+# Learning notes
+
+- **Whole frame and native resolution.** Both models see the whole field of view on a 1024 × 1024 working grid. The original remains at its imported resolution. Removing tiling changes the context available near the old tile boundaries.
+- **Feedback and prior.** A white pixel in a positive or negative map marks a new click center. RITM converts all accumulated centers into signed disk channels. Its other guidance channel is the previous FP32 probability plane. The server swaps in the newly predicted plane after a successful edit.
+- **Probability and label.** The server stores FP32 probabilities and sends a 16-bit PNG for display. A reviewer can change the display threshold without running either model. Approval thresholds the stored FP32 values and saves labels at the original dimensions.
+- **Image revision and prediction version.** The image revision increases on every accepted edit. Undo can therefore advance the revision while moving back to an older prediction. A retried edit with an old revision returns 409.
+- **Durable state and cached state.** The library stores everything required to resume a draft. The cached predictor avoids repeated setup between clicks. A process restart releases memory and leaves the library on disk.
+- **Numerical parity and task accuracy.** CPU and MPS can differ slightly with identical weights. Feeding the previous output back can compound those differences. Comparison to a direct CPU forward tests implementation agreement. Labeled retinal cases are required to measure lesion accuracy.
+- **Timing.** Warm measurements reuse loaded weights. Model timings synchronize GPU work. End-to-end measurements also include committing the revision, encoding the preview, network transfer and client rendering.
+- **Desktop image coordinates.** The Mac canvas has a top-left origin. It draws the original and overlay in the same rectangle. Subtracting that rectangle’s origin and scaling each axis independently maps a mouse click to the 1024² grid after zoom or pan.
+- **Local process lifetime.** The app starts the model worker once and reuses it for each click. An input pipe lets the worker detect even an unexpected parent exit. Saved annotations live in SQLite across launches.
+- **Close and delete.** Closing releases cached memory. Permanent deletion removes the original, all saved predictions and the accepted mask in one SQLite transaction. A revision check protects edits made after the deletion prompt opened.

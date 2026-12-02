@@ -1,37 +1,6 @@
 import torch
 from torch import nn as nn
 import numpy as np
-import isegm.model.initializer as initializer
-
-
-def select_activation_function(activation):
-    if isinstance(activation, str):
-        if activation.lower() == 'relu':
-            return nn.ReLU
-        elif activation.lower() == 'softplus':
-            return nn.Softplus
-        else:
-            raise ValueError(f"Unknown activation type {activation}")
-    elif isinstance(activation, nn.Module):
-        return activation
-    else:
-        raise ValueError(f"Unknown activation type {activation}")
-
-
-class BilinearConvTranspose2d(nn.ConvTranspose2d):
-    def __init__(self, in_channels, out_channels, scale, groups=1):
-        kernel_size = 2 * scale - scale % 2
-        self.scale = scale
-
-        super().__init__(
-            in_channels, out_channels,
-            kernel_size=kernel_size,
-            stride=scale,
-            padding=1,
-            groups=groups,
-            bias=False)
-
-        self.apply(initializer.Bilinear(scale=scale, in_channels=in_channels, groups=groups))
 
 
 class DistMaps(nn.Module):
