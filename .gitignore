@@ -10,3 +10,17 @@ xcuserdata/
 DerivedData/
 
 /macos/build/
+
+# Local research data, exported labels and weights
+/temp/
+/sample_cases/
+*.jpg
+*.jpeg
+*.png
+*.tif
+*.tiff
+*.pth
+*.pt
+*.tar
+*.sqlite
+*.db

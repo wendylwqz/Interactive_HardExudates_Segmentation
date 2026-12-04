@@ -1,45 +1,31 @@
-# Interactive HardExudates Segmentation
+# Fundus Review for macOS
 
-**Fundus Review** is a native MacBook app for interactive hard-exudate annotation. Import a retinal image, run whole-frame VGG U-Net, refine with RITM, and save the approved mask at the original dimensions. The app manages inference and the image library on the same Mac. [Open the macOS project](macos/FundusReview.xcodeproj) · [Setup and use](docs/MAC_APP.md) · [Architecture](docs/ARCHITECTURE.md) · [Progress](docs/PROGRESS.md)
+A native SwiftUI and AppKit annotation tool for retinal hard exudates. Import a local photo, generate an initial VGG U-Net mask, refine it with positive and negative RITM clicks, then export the approved mask at the original dimensions. PyTorch runs on the Mac CPU. SQLite keeps images, prediction history and approved masks on the same Mac.
 
-This repository includes the necessary code and configuration files to replicate our work on HardExudates segmentation.
-![Figure](1-s2.0-S095741742303244X-gr11_lrg.jpg)
-## System requirements
-The original Tk demo targeted a Linux workstation with a GPU. The headless server has a separate macOS environment in [requirements-mac.txt](requirements-mac.txt).
+## Run locally
 
-## Acknowledgements
-This repository utilizes code from [RITM](https://github.com/SamsungLabs/ritm_interactive_segmentation)
+Use an Apple silicon Mac with macOS 14 or later, a compatible full Xcode installation and Python 3.10. Unpack the source into a permanent folder and open Terminal there.
 
-## Setting up an environment
-This framework is built using Python 3.6 and relies on the PyTorch 1.4.0+. The following command installs all necessary packages:
-```.bash
-pip3 install -r requirements.txt
+```sh
+python3.10 -m venv .venv-mac
+.venv-mac/bin/python -m pip install -r requirements-mac.txt
+.venv-mac/bin/python -m unittest -v server.test_api
 ```
-## Segmentation Demo
-We will provide instructions for performing interactive HardExudates segmentation using the combined automatic segmentation and RITM.
 
-You can watch a demo video by following this [link](https://drive.google.com/file/d/1mmMp44DxQ-tn-zi3Hl5j83r64w5Zkxjz/view?usp=drive_link).
+These API tests use generated images and a test model. To use real inference, supply compatible **VGGUNet_EX.tar** and **RITM_EX.pth** checkpoints obtained with permission. Select their paths in **Engine setup** or place them in `~/Library/Application Support/HardExudates/Models/`. The source distribution does not include the trained weights. [Build and annotation guide](docs/MAC_APP.md)
 
-To run the interactive HardExudates segmentation demo, do the following steps:
+Open `macos/FundusReview.xcodeproj` in Xcode, select **FundusReview → My Mac** and press **⌘R**. Keep the source folder and its Python environment after building. Each user starts with their own local library.
 
-### Step 1: Download weights 
-You can download the automatic and interactive segmentation checkpoints for HardEXudates in this [link](https://drive.google.com/drive/folders/1PsjquPLz_dwBmv3_t8WyloqoofesLtb7?usp=drive_link).
+## Try it without retinal data
 
-Push the automatic segmentation checkpoint into [automatic_weights](automatic_weights) and the interactive segmentation checkpoint into [weights](weights)
+Generate a geometric test image with the project's existing fixture generator:
 
-### Step2: Run Inference
-Execute the following command:
-```.bash
-python demo.py --checkpoint=RITM_EX.pth --automatic_weight=automatic_weights/VGGUnet_EX.tar --gpu=0
+```sh
+.venv-mac/bin/python -c 'from pathlib import Path; from server.client import image_bytes; Path("/tmp/fundus-demo.png").write_bytes(image_bytes(None)[0])'
 ```
-## Citation
-```
-Quang Van Do, Ha Thu Hoang, Nga Van Vu, Danilo Andrade De Jesus, Luisa Sanchez Brea, Hiep Xuan Nguyen, Anh Thi Lan Nguyen, Thanh Ngoc Le, Dung Thi My Dinh, Minh Thi Binh Nguyen, Huu Cong Nguyen, Anh Thi Van Bui, Ha Vu Le, Kelly Gillen, Thom Thi Vu, Ha Manh Luu,
-Segmentation of hard exudate lesions in color fundus image using two-stage CNN-based methods,
-Expert Systems with Applications,
-Volume 241,
-2024,
-122742,
-ISSN 0957-4174,
-https://doi.org/10.1016/j.eswa.2023.122742.
-```
+
+Import `/tmp/fundus-demo.png` into the app to exercise the workflow with the trained checkpoints. The generated shapes test software behavior. Segmentation accuracy requires a separate labeled evaluation. For portfolio screenshots, use a fresh macOS user account and the generated image so the sidebar also contains only demo records.
+
+## Credit
+
+The Mac application integrates the two-stage method of Do et al. and builds on RITM. [Hard-exudate segmentation paper](https://doi.org/10.1016/j.eswa.2023.122742) · [RITM project](https://github.com/SamsungLabs/ritm_interactive_segmentation)

@@ -1,6 +1,6 @@
 # Fundus Review for Mac
 
-Open **Fundus Review** in your home Applications folder. The first window loads the two models and opens your existing image library. All image processing and storage take place on the MacBook. The app starts and stops its own Python worker.
+On a new Mac, follow **Build on this Mac** below, then open **Fundus Review**. The first window loads the two models and opens your existing image library. All image processing and storage take place on the MacBook. The app starts and stops its own Python worker.
 
 ## Annotate
 
@@ -48,4 +48,4 @@ xcodebuild -project macos/FundusReview.xcodeproj -scheme FundusReview \
 .venv-mac/bin/python -m unittest -v server.test_api
 ```
 
-The native tests use a generated nonsquare image, the trained checkpoints and a temporary SQLite library. They exercise local startup, signed clicks, mouse coordinates, undo, restart, completion, export and deletion. The separate Python tests cover the underlying API and archive. [Native tests](../macos/Tests/MacReviewTests.swift) · [Engine measurements](MAC_SERVER.md)
+The native tests use a generated nonsquare image, the trained checkpoints and a temporary SQLite library. They exercise local startup, signed clicks, mouse coordinates, undo, restart, completion, export and deletion. The separate Python tests cover the underlying API and archive. [Native tests](../macos/Tests/MacReviewTests.swift)
